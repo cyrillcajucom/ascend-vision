@@ -17,8 +17,14 @@ Vision uses your webcam to notice when you pick up your phone and reacts through
 
 </div>
 
+## Demo
+
+<p align="center"><a href="docs/demo/vision-demo.mp4"><img src="docs/demo/vision-demo-poster.jpg" width="720" alt="Watch the 81-second demo" /></a></p>
+<p align="center"><b>▶ <a href="docs/demo/vision-demo.mp4">Watch the 81-second demo</a></b><br /><em>Narrated by Vision in her own offline voice. The camera feed is a stock clip, blacked out so only her readings show.</em></p>
+
 ## Contents
 
+- [Demo](#demo)
 - [What it is](#what-it-is)
 - [Features](#features)
 - [Screenshots](#screenshots)
@@ -90,6 +96,8 @@ These show the real interface with sample data.
     <td width="50%"><img src="docs/screenshots/memory.webp" alt="The memory panel with one fact waiting for approval and two kept facts" /><br /><b>Memory.</b> Nothing is kept until you approve it.</td>
   </tr>
 </table>
+
+<img src="docs/screenshots/discord.png" alt="Asking Ascend Vision with the /ask command in a Discord direct message; it replies: Silence your phone. Seriously, put it in another room." width="520" /><br /><b>Discord.</b> Ask Vision away from the desk with the bot's <code>/ask</code> command.
 
 <img src="docs/screenshots/themes.webp" alt="The eye in the green Aurora colour with the Tune panel open, showing colour, audio reactivity and voice sensitivity settings" width="600" />
 
