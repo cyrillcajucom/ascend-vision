@@ -19,8 +19,8 @@ Vision uses your webcam to notice when you pick up your phone and reacts through
 
 ## Demo
 
-<p align="center"><a href="docs/demo/vision-demo.mp4"><img src="docs/demo/vision-demo-poster.jpg" width="720" alt="Watch the 81-second demo" /></a></p>
-<p align="center"><b>▶ <a href="docs/demo/vision-demo.mp4">Watch the 81-second demo</a></b><br /><em>Narrated by Vision in her own offline voice. The camera feed is a stock clip, blacked out so only her readings show.</em></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/RIll-cmd/ascend-vision@main/docs/demo/vision-demo.mp4"><img src="docs/demo/vision-demo-poster.jpg" width="720" alt="Watch the 81-second demo" /></a></p>
+<p align="center"><b>▶ <a href="https://cdn.jsdelivr.net/gh/RIll-cmd/ascend-vision@main/docs/demo/vision-demo.mp4">Watch the 81-second demo</a></b><br /><em>Narrated by Vision in her own offline voice. The camera feed is a stock clip, blacked out so only her readings show.</em></p>
 
 ## Contents
 
