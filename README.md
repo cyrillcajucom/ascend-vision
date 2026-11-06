@@ -19,8 +19,8 @@ Vision uses your webcam to notice when you pick up your phone and reacts through
 
 ## Demo
 
-<p align="center"><a href="https://cdn.jsdelivr.net/gh/RIll-cmd/ascend-vision@main/docs/demo/vision-demo.mp4"><img src="docs/demo/vision-demo-poster.jpg" width="720" alt="Watch the 81-second demo" /></a></p>
-<p align="center"><b>▶ <a href="https://cdn.jsdelivr.net/gh/RIll-cmd/ascend-vision@main/docs/demo/vision-demo.mp4">Watch the 81-second demo</a></b><br /><em>Narrated by Vision in her own offline voice. The camera feed is a stock clip, blacked out so only her readings show.</em></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/cyrillcajucom/ascend-vision@main/docs/demo/vision-demo.mp4"><img src="docs/demo/vision-demo-poster.jpg" width="720" alt="Watch the 81-second demo" /></a></p>
+<p align="center"><b>▶ <a href="https://cdn.jsdelivr.net/gh/cyrillcajucom/ascend-vision@main/docs/demo/vision-demo.mp4">Watch the 81-second demo</a></b><br /><em>Narrated by Vision in her own offline voice. The camera feed is a stock clip, blacked out so only her readings show.</em></p>
 
 ## Contents
 
@@ -44,8 +44,8 @@ Ascend Vision started as a phone-pickup detector and grew into a voice assistant
 | Project | Role |
 | --- | --- |
 | **Ascend Vision** (this repo) | The desktop companion: camera, voice, chat and coaching. |
-| [Ascend Core](https://github.com/RIll-cmd/ascend-core) | A gamified self-mastery platform. It can receive Vision's focus and discipline events. |
-| [Ascend Hub](https://github.com/RIll-cmd/ascend-hub) | A dashboard for AI coding agents. Vision can read its questions aloud and take spoken answers. |
+| [Ascend Core](https://github.com/cyrillcajucom/ascend-core) | A gamified self-mastery platform. It can receive Vision's focus and discipline events. |
+| [Ascend Hub](https://github.com/cyrillcajucom/ascend-hub) | A dashboard for AI coding agents. Vision can read its questions aloud and take spoken answers. |
 
 ## Features
 
@@ -112,7 +112,7 @@ These show the real interface with sample data.
 ## Quick start
 
 ```powershell
-git clone https://github.com/RIll-cmd/ascend-vision.git
+git clone https://github.com/cyrillcajucom/ascend-vision.git
 cd ascend-vision\ascend-vision
 ```
 
