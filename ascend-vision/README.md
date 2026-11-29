@@ -173,6 +173,39 @@ Reference notes follow for people who want the details.
 
 # Reference
 
+## Share Vision's memory with other AI agents (MCP)
+
+`mcp_server.py` is a Model Context Protocol server over Vision's approved memory, so Claude Code,
+Codex, Cursor or any other MCP client can use the same memory Vision does. It reads and writes
+`data/assistant_memory.db` (the path comes from `storage.database` in `config.yaml`).
+
+| Tool | What it does |
+|---|---|
+| `propose_memory(text)` | Proposes a fact. Nothing is saved until you press **Keep** in Vision's Memory tab; unapproved proposals expire after 24 hours. Secrets, card numbers, health details and addresses are refused. |
+| `search_memory(query, limit=3)` | The approved memories that best match the query (full-text search, best match first). |
+| `list_memories(limit=20)` | The newest approved memories, plus how many proposals still wait for you. |
+| `forget_memory(memory_id)` | Deletes one memory. Marked destructive, so clients ask you first. |
+
+An agent can never approve its own proposal: approval only happens in Vision's dashboard.
+Errors come back as plain messages, for example `Sensitive details cannot be saved as memory`.
+
+Install the SDK once, then add the server to Claude Code (run from this folder):
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
+claude mcp add ascend-vision-memory -- "$PWD\.venv\Scripts\python.exe" "$PWD\mcp_server.py"
+```
+
+Other clients take the same command and arguments in their MCP config. `--db <path>` points it at a
+different database. A session then looks like this:
+
+> **You:** I always want my commits in Conventional Commits style. Remember that.
+> **Agent:** *(calls `propose_memory`)* Saved as a proposal. Press Keep in Vision's Memory tab to keep it.
+> **Tomorrow, in another agent:** *(calls `search_memory("commit style")`)* You prefer Conventional Commits, so…
+
+Tests: `.venv\Scripts\python.exe -m pytest tests/test_mcp_server.py` (in-process calls for every
+tool, plus a smoke test that starts the server as its own process over stdio).
+
 ## Advanced: the separate habit dashboard (optional)
 
 The Vision window already shows your stats and memory. This older, fuller
@@ -555,6 +588,7 @@ rejection is not claimed.
 dashboard.py            Independent loopback dashboard and HTTP API
 dashboard_stats.py      Read-only statistics and monitored-time streaks
 assistant/memory.py     Local approved facts and short-lived memory proposals
+mcp_server.py           MCP server sharing approved memory with other AI agents
 templates/ / static/    Local HTML, CSS, JavaScript and SVG charts
 main.py                 Runtime, preview, persistence wiring and CLI
 feedback.py             Gemini metadata adapter and bounded feedback worker
