@@ -163,6 +163,8 @@ class RoomDialog:
         summary = _cut(attention.get('summary') or '')
         if attention.get('kind') == 'pause':
             return f'The agent room is paused. {summary} {self._prompt()}'
+        if attention.get('kind') == 'question':
+            return f'The agents have a question. {summary} {self._prompt()}'
         if attention.get('gate') == 'result':
             return f'Codex, Claude and Antigravity are done. {summary} {self._prompt()}'
         return f"The agents need you to review the {attention.get('gate')}. {summary} {self._prompt()}"
@@ -170,11 +172,15 @@ class RoomDialog:
     def _waiting_for(self) -> str:
         if self._attention.get('kind') == 'pause':
             return 'to resume the agent room'
+        if self._attention.get('kind') == 'question':
+            return 'to answer a question'
         if self._attention.get('gate') == 'result':
             return 'to accept or reject the result'
         return f"to review the {self._attention.get('gate')}"
 
     def _prompt(self) -> str:
+        if self._attention.get('kind') == 'question':  # an answer is free text, which a wrongly heard word would spoil
+            return 'Answer it in the agent room.'
         words = ['change' if d == 'revise' else d for d in self._attention.get('decisions', [])]
         listed = ', or '.join(words) if len(words) < 3 else f"{', '.join(words[:-1])}, or {words[-1]}"
         return f'Say {self._wake.title()}, then {listed}.' if self._wake else f'Say {listed}.'

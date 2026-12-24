@@ -197,3 +197,14 @@ def test_a_merge_asked_at_the_computer_is_not_confirmed_from_the_phone():
     assert dialog.handle('merge').text == 'Merge the result? Say yes to confirm.'
     reply = dialog.handle('yes', remote=True)
     assert reply.action is None and reply.text.startswith('That is only taken at the computer')
+
+
+def test_a_question_from_a_team_is_read_out_and_answered_on_the_page():
+    question = {'id': 's1', 'mode': 'build', 'stage': 'build',
+                'attention': {'kind': 'question', 'n': 1, 'task': 2, 'summary': 'Claude asks about Page: How big is the canvas?', 'options': [], 'decisions': ['answer']}}
+    now = [0.0]
+    dialog = RoomDialog(clock=lambda: now[0], wake_word='vision')
+    assert dialog.observe(question) == ['The agents have a question. Claude asks about Page: How big is the canvas? Answer it in the agent room.']
+    assert dialog.handle('vision the answer is 800 pixels') is None
+    now[0] = 700.0
+    assert dialog.observe(question) == ['Reminder: the agents are still waiting for you to answer a question. Answer it in the agent room.']
