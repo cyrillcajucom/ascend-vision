@@ -7,6 +7,7 @@ import re
 import threading
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 from assistant.revival import named_repo
 from assistant.room_dialog import RoomAction, RoomDialog
@@ -101,6 +102,14 @@ class RoomClient:
             return isinstance(kept, list) and note in kept  # the room drops notes it cannot keep
         except (OSError, ValueError, AttributeError):
             return False
+
+
+def room_data_folder(configured: str, run_git) -> Path | None:
+    """The configured folder with the room's data, else ascend_hub's next to Vision's own repo."""
+    if configured:
+        return Path(configured)
+    common = run_git(Path(__file__).resolve().parent, 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    return Path(common.strip()).parent.parent / 'ascend_hub' / '.sites-runtime' / 'agent-room' if common else None
 
 
 def _folder(path: str) -> str:

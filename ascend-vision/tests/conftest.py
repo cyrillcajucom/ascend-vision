@@ -60,6 +60,8 @@ def isolated_runtime(request, tmp_path, monkeypatch):
     monkeypatch.delenv('GEMINI_API_KEY', raising=False)
     monkeypatch.setenv('PYTHON_DOTENV_DISABLED', '1')
     monkeypatch.chdir(tmp_path)
+    # The main loop must never ask the owner's real Agent Room for reminders.
+    monkeypatch.setattr('integrations.agent_room.room_data_folder', lambda *_: tmp_path / 'agent-room')
     class TestControls:
         def __init__(self, *args, **kwargs):
             pass

@@ -775,6 +775,20 @@ def run(config: Config, *, duration=None, detector=None, capture=None, hand_trac
                                        agent_room_config.poll_seconds)
             resources.callback(room_watcher.close)
             room_watcher.start()
+            try:
+                from assistant.revival import command_runner
+                from integrations.agent_room import room_data_folder
+                from integrations.desk_reminders import DeskReminders
+                desk_room = room_data_folder(getattr(getattr(config, 'prompt_coach', None), 'room_data', ''),
+                                             command_runner('git'))
+                if desk_room is not None:
+                    desk_reminders = DeskReminders(
+                        desk_room, announce_paced,
+                        available=lambda: away_mode is None or away_mode.state == 'active')
+                    resources.callback(desk_reminders.close)
+                    desk_reminders.start()
+            except Exception as exc:
+                LOG.warning('Desk reminders unavailable (%s)', type(exc).__name__)
 
         github_coach = None
         github_config = getattr(config, 'github', None)
@@ -908,7 +922,7 @@ def run(config: Config, *, duration=None, detector=None, capture=None, hand_trac
             try:
                 from assistant.promises import PromiseCoach, PromiseStore, make_evidence
                 from assistant.revival import command_runner, default_repos
-                from integrations.agent_room import newest_repo, promise_queue
+                from integrations.agent_room import newest_repo, promise_queue, room_data_folder
                 promise_git = command_runner('git')
                 common = promise_git(Path(__file__).resolve().parent, 'rev-parse', '--path-format=absolute',
                                      '--git-common-dir')
@@ -916,9 +930,7 @@ def run(config: Config, *, duration=None, detector=None, capture=None, hand_trac
                 promise_repos = ([Path(r) for r in revival_repos] if revival_repos
                                  else default_repos(Path(common.strip()).parent) if common else [])
                 configured_room = getattr(getattr(config, 'prompt_coach', None), 'room_data', '')
-                promise_room = (Path(configured_room) if configured_room
-                                else Path(common.strip()).parent.parent / 'ascend_hub' / '.sites-runtime' / 'agent-room'
-                                if common else Path('.'))
+                promise_room = room_data_folder(configured_room, promise_git) or Path('.')
                 promise_coach = PromiseCoach(
                     PromiseStore(Path(config.storage.database).parent / 'promises.json'), announce=announce_paced,
                     evidence=make_evidence(promise_repos, promise_git, promise_room),

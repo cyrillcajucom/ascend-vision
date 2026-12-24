@@ -42,7 +42,7 @@ Everything has a default. Edit `config.yaml` only if you need to:
 | Hide the tray icon | `sessions.tray: false` |
 | Turn on desk/context awareness (off by default) | `companion_context.enabled: true` |
 | Run as a light assistant: voice, chat and agent announcements without the camera (about 620 MB instead of 1.1 GB) | `runtime.mode: assistant` (or start with `--assistant`) |
-| Stop Vision from announcing Ascend Hub's agent room | `agent_room.enabled: false` |
+| Stop Vision from announcing Ascend Hub's agent room and the due reminders from Hub's Desk | `agent_room.enabled: false` |
 | Answer agent room gates by voice without saying "Vision" first, or use another wake word | `agent_room.wake_word: ''` (or e.g. `'hey fairy'`) |
 | Send phone voice notes to Gemini instead of transcribing them on this computer | `phone_chat.voice_transcriber: gemini` |
 | Stop slump check-ins | `slump.enabled: false` |
